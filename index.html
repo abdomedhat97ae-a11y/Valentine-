@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>7 Minutes</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      padding-top: 100px;
+      overflow: hidden;
+      margin: 0;
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .yes {
+      background-color: #ff1744;
+      color: white;
+    }
+    .yes:hover {
+      transform: scale(1.1);
+    }
+    .no {
+      background-color: #555;
+      color: white;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? ❤️</h1>
+
+<button class="yes" onclick="loveMessage()">Yes</button>
+<button class="no" onmouseover="moveButton(this)">No</button>
+
+<audio id="bgMusic">
+  <source src="7minutes.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+// يبدأ من 1:54 (114 ثانية)
+window.onload = function() {
+  music.currentTime = 114;
+  music.play();
+};
+
+function moveButton(btn) {
+  btn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+}
+
+function loveMessage() {
+  music.currentTime = 224; // 3:44
+  music.play();
+
+  document.body.innerHTML = `
+    <div style="text-align:center; padding-top:120px; font-family:Arial; background:linear-gradient(135deg,#ff4d6d,#ff8fa3); height:100vh;">
+      <h1 style="color:white; font-size:40px;">
+        I love you too Roro ❤️😍💖💘
+      </h1>
+      <a href="https://wa.me/20112007375?text=I%20just%20pressed%20Yes%20❤️"
+         style="display:inline-block;
+                margin-top:30px;
+                padding:18px 30px;
+                background:white;
+                color:#ff1744;
+                text-decoration:none;
+                border-radius:12px;
+                font-size:20px;
+                font-weight:bold;">
+         Text me now 💌🔥
+      </a>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
